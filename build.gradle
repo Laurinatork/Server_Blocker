@@ -11,3 +11,5 @@ dependencies {
 }
 java { toolchain { languageVersion = JavaLanguageVersion.of(21) } }
 tasks.withType(JavaCompile).configureEach { options.release = 21; options.encoding = 'UTF-8' }
+
+processResources { doLast { def icon = new File(destinationDir, 'assets/serverblocker/icon.png'); icon.parentFile.mkdirs(); icon.bytes = Base64.decoder.decode(file('icon.b64').text.trim()) } }
