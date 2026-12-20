@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "serverblocker",
+  "version": "1.2.0",
+  "name": "Server Blocker",
+  "description": "Lokale Liste zur Selbstkontrolle.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "com.serverblocker.ServerBlockerClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
