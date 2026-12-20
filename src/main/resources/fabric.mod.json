@@ -1,13 +1,16 @@
 {
   "schemaVersion": 1,
   "id": "serverblocker",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "name": "Server Blocker",
   "description": "Lokale Liste zur Selbstkontrolle.",
   "environment": "client",
   "entrypoints": {
     "client": [
       "com.serverblocker.ServerBlockerClient"
+    ],
+    "modmenu": [
+      "com.serverblocker.ModMenuIntegration"
     ]
   },
   "depends": {
