@@ -32,9 +32,13 @@ public final class ListScreen extends Screen {
         for (int i = 0; i < 4; i++) {
             final int slot = i;
             int y = top + 48 + i * 22;
-            names[i] = addRenderableWidget(Button.builder(Component.empty(), b -> {})
+            names[i] = addRenderableWidget(Button.builder(Component.empty(), b -> {
+                List<String> entries = LocalList.all();
+                int index = page * 4 + slot;
+                if (index < entries.size() && minecraft != null)
+                    minecraft.setScreen(new ReminderScreen(this, entries.get(index)));
+            })
                 .bounds(left, y, 150, 20).build());
-            names[i].active = false;
             remove[i] = addRenderableWidget(Button.builder(Component.literal("Entfernen"), b -> {
                 List<String> entries = LocalList.all();
                 int index = page * 4 + slot;
