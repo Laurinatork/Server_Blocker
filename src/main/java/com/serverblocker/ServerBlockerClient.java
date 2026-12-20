@@ -10,6 +10,7 @@ import net.minecraft.network.chat.Component;
 public final class ServerBlockerClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         LocalList.load();
+        ClientOptions.load();
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (screen instanceof TitleScreen) {
                 Screens.getButtons(screen).add(Button.builder(Component.literal("Server blockieren"),
