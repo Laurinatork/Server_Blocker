@@ -11,6 +11,7 @@ public final class ServerBlockerClient implements ClientModInitializer {
     @Override public void onInitializeClient() {
         LocalList.load();
         ClientOptions.load();
+        ClientSmokeTest.register();
         ScreenEvents.AFTER_INIT.register((client, screen, width, height) -> {
             if (screen instanceof TitleScreen) {
                 Screens.getButtons(screen).add(Button.builder(Component.literal("Server blockieren"),
