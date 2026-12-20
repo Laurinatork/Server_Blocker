@@ -13,6 +13,14 @@ jobs:
         with:
           gradle-version: '8.12'
       - run: gradle build
+      - name: Minecraft-Menü testen
+        env:
+          SERVERBLOCKER_SMOKE: '1'
+          LIBGL_ALWAYS_SOFTWARE: '1'
+        run: |
+          set -o pipefail
+          timeout 420 xvfb-run -a gradle runClient --no-daemon 2>&1 | tee smoke.log
+          grep -q SERVERBLOCKER_SMOKE_OK smoke.log
       - uses: actions/upload-artifact@v4
         with:
           name: serverblocker-mod
