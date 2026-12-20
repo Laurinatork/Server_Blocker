@@ -10,6 +10,14 @@ import java.util.List;
 public final class ListScreen extends Screen {
     private final Screen parent;
     private EditBox input;
+    private boolean refreshPending;
+    @Override public void tick() {
+        super.tick();
+        if (refreshPending) {
+            refreshPending = false;
+            rebuildWidgets();
+        }
+    }
     private int page, x, y, panelHeight, count;
     public ListScreen(Screen parent) { super(Component.literal("Server-Sperre")); this.parent = parent; }
     @Override protected void init() {
@@ -21,7 +29,7 @@ public final class ListScreen extends Screen {
         input.setMaxLength(255);
         addRenderableWidget(input);
         addRenderableWidget(Button.builder(Component.literal("Blocken"), b -> {
-            LocalList.add(input.getValue()); input.setValue(""); rebuildWidgets();
+            LocalList.add(input.getValue()); input.setValue(""); refreshPending = true;
         }).bounds(x + 150, y + 28, 68, 20).build());
         List<String> entries = LocalList.all();
         count = Math.max(1, (panelHeight - 86) / 24);
@@ -30,12 +38,12 @@ public final class ListScreen extends Screen {
             String entry = entries.get(i);
             int row = y + 54 + (i % count) * 24;
             addRenderableWidget(Button.builder(Component.literal("Freigeben"), b -> {
-                LocalList.remove(entry); rebuildWidgets();
+                LocalList.remove(entry); refreshPending = true;
             }).bounds(x + 148, row, 70, 20).build());
         }
-        addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; rebuildWidgets(); })
+        addRenderableWidget(Button.builder(Component.literal("<"), b -> { page--; refreshPending = true; })
             .bounds(x + 12, y + panelHeight - 26, 28, 20).build()).active = page > 0;
-        addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; rebuildWidgets(); })
+        addRenderableWidget(Button.builder(Component.literal(">"), b -> { page++; refreshPending = true; })
             .bounds(x + 190, y + panelHeight - 26, 28, 20).build()).active = (page + 1) * count < entries.size();
         addRenderableWidget(Button.builder(Component.literal("Fertig"), b -> onClose())
             .bounds(x + 65, y + panelHeight - 26, 100, 20).build());
@@ -56,7 +64,7 @@ public final class ListScreen extends Screen {
     @Override public void onClose() { if (minecraft != null) minecraft.setScreen(parent); }
     @Override public boolean keyPressed(int key, int scan, int mods) {
         if ((key == 257 || key == 335) && input.isFocused()) {
-            LocalList.add(input.getValue()); input.setValue(""); rebuildWidgets(); return true;
+            LocalList.add(input.getValue()); input.setValue(""); refreshPending = true; return true;
         }
         return super.keyPressed(key, scan, mods);
     }
